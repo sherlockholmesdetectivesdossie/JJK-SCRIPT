@@ -1,0 +1,199 @@
+**✅ Entendi!** Atualizei o site pra ficar bem mais visual.
+
+Agora quando você clica nos botões e volta pro site, eles **ficam verdes** mostrando que a ação foi feita.
+
+Aqui está o código atualizado:
+
+```html
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RayVoid Scripts - Merge a Nuke</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0f0f, #1a0033);
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            text-align: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .gate {
+            background: rgba(0, 0, 0, 0.95);
+            border: 3px solid #ff00ff;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px auto;
+            box-shadow: 0 0 20px #ff00ff;
+        }
+        button {
+            background: #ff00ff;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            margin: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.4s;
+            font-family: 'Press Start 2P', cursive;
+            width: 280px;
+        }
+        button:hover {
+            transform: scale(1.05);
+        }
+        button.done {
+            background: #00ff00 !important;
+            color: black;
+            box-shadow: 0 0 15px #00ff00;
+        }
+        #verificarBtn {
+            background: #00ff00;
+            color: black;
+            font-size: 18px;
+            width: auto;
+            padding: 18px 40px;
+        }
+        .status {
+            color: #00ff00;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        #scriptBox {
+            background: #000;
+            border: 2px solid #00ff00;
+            padding: 20px;
+            margin: 30px auto;
+            text-align: left;
+            font-family: monospace;
+            font-size: 14px;
+            display: none;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>RAYVOID SCRIPTS</h1>
+        <h2>MERGE A NUKE</h2>
+        <p>Faça as 3 ações para liberar o script</p>
+
+        <div class="gate">
+            <h3>🔓 Complete as tarefas:</h3>
+            
+            <button id="btnLike" onclick="fazerLike()">❤️ Deixar Like no Vídeo</button><br>
+            <button id="btnInscricao" onclick="fazerInscricao()">🔔 Se Inscrever no Canal</button><br>
+            <button id="btnComentario" onclick="fazerComentario()">💬 Fazer um Comentário</button><br><br>
+
+            <button id="verificarBtn" onclick="verificarAcoes()">
+                ✅ VERIFICAR E LIBERAR SCRIPT
+            </button>
+
+            <div id="status" class="status"></div>
+
+            <div id="scriptBox">
+                <strong>SCRIPT LIBERADO!</strong><br><br>
+                <code id="scriptText"></code><br><br>
+                <button onclick="copiarScript()">📋 COPIAR SCRIPT</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let acoes = {
+            like: false,
+            inscricao: false,
+            comentario: false
+        };
+
+        function marcarComoFeito(id) {
+            const btn = document.getElementById(id);
+            btn.classList.add('done');
+            btn.innerHTML = btn.innerHTML.replace('❤️', '✅').replace('🔔', '✅').replace('💬', '✅');
+        }
+
+        function fazerLike() {
+            window.open('https://youtu.be/TexVbJUk02w', '_blank');
+            acoes.like = true;
+            marcarComoFeito('btnLike');
+            atualizarStatus();
+        }
+
+        function fazerInscricao() {
+            window.open('https://www.youtube.com/@JJK2X', '_blank');
+            acoes.inscricao = true;
+            marcarComoFeito('btnInscricao');
+            atualizarStatus();
+        }
+
+        function fazerComentario() {
+            window.open('https://youtu.be/TexVbJUk02w', '_blank');
+            acoes.comentario = true;
+            marcarComoFeito('btnComentario');
+            atualizarStatus();
+        }
+
+        function atualizarStatus() {
+            const feitas = Object.values(acoes).filter(v => v).length;
+            document.getElementById('status').innerHTML = `Ações completadas: ${feitas}/3`;
+        }
+
+        function verificarAcoes() {
+            const status = document.getElementById('status');
+            
+            if (!acoes.like || !acoes.inscricao || !acoes.comentario) {
+                status.innerHTML = "❌ Faça todas as 3 ações primeiro!";
+                status.style.color = "#ff0000";
+                setTimeout(() => status.style.color = "#00ff00", 2000);
+                return;
+            }
+
+            status.innerHTML = "🔄 Verificando...";
+            document.getElementById('verificarBtn').disabled = true;
+
+            setTimeout(() => {
+                liberarScript();
+            }, 1500);
+        }
+
+        function liberarScript() {
+            const script = `loadstring(game:HttpGet("https://raw.githubusercontent.com/femmehomme90-web/RayVoid_Scripts/main/Merge-a-Nuke"))()`;
+            
+            document.getElementById('scriptText').textContent = script;
+            document.getElementById('scriptBox').style.display = 'block';
+            document.getElementById('status').innerHTML = "✅ SCRIPT LIBERADO COM SUCESSO!";
+        }
+
+        function copiarScript() {
+            const scriptText = document.getElementById('scriptText').textContent;
+            navigator.clipboard.writeText(scriptText).then(() => {
+                alert("✅ Script copiado! Cole direto no Roblox.");
+            });
+        }
+    </script>
+</body>
+</html>
+```
+
+### O que mudou:
+- Botões começam **rosa**
+- Depois de clicar → ficam **verdes** + emoji de ✅
+- Feedback visual bem claro
+- Mensagem de erro se tentar verificar sem completar tudo
+
+Testa aí e me fala se tá do jeito que você queria!  
+Se quiser colocar uma imagem de fundo, timer de espera ou qualquer outra coisa, só falar. 🚀
